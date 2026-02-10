@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration | E-Presensi XII-I</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/security.css">
+</head>
+<body class="bg-admin">
+
+    <div class="login-wrapper">
+        <div class="login-card glass-morphism animate-fade-up">
+            <div class="login-header text-center" style="margin-bottom: 30px;">
+                <div class="lock-icon" style="margin-bottom: 10px;">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h2 style="font-weight: 800; letter-spacing: -0.5px;">Registrasi Admin</h2>
+                <p style="color: var(--text-dim); font-size: 0.9rem;">Buat akun admin baru untuk akses dashboard</p>
+            </div>
+
+            <form id="form-register">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Masukkan username baru" required autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="admin@example.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <button type="button" id="toggle-password" class="btn-toggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirm-password">Konfirmasi Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="confirm-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> DAFTAR ADMIN BARU
+                    </button>
+                </div>
+
+                <div class="text-center" style="margin-top: 20px;">
+                    <a href="admin-login.html" class="admin-link" style="font-size: 0.8rem; opacity: 0.7;">
+                        <i class="fas fa-arrow-left"></i> Sudah punya akun? Login
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="notif-container"></div>
+
+    <script src="assets/js/security.js"></script>
+    <script src="assets/js/theme.js"></script>
+
+    <script type="module">
+        import { auth } from './src/modules/auth.js';
+        import { ui } from './src/modules/ui-render.js';
+
+        const formRegister = document.getElementById('form-register');
+        const togglePass = document.getElementById('toggle-password');
+        const passInput = document.getElementById('password');
+        const confirmPassInput = document.getElementById('confirm-password');
+
+        // Toggle Show/Hide Password Logic
+        togglePass.addEventListener('click', () => {
+            const isPassword = passInput.getAttribute('type') === 'password';
+            passInput.setAttribute('type', isPassword ? 'text' : 'password');
+            confirmPassInput.setAttribute('type', isPassword ? 'text' : 'password');
+
+            const icon = togglePass.querySelector('i');
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
+        });
+
+        // Handle Registration Submission
+        formRegister.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const pass = passInput.value;
+            const confirmPass = confirmPassInput.value;
+
+            if (pass !== confirmPass) {
+                ui.showNotif('Password dan konfirmasi password tidak cocok!', 'error');
+                return;
+            }
+
+            // Assuming auth.register exists or we can add it
+            const success = auth.register(user, email, pass);
+
+            if (success) {
+                ui.showNotif('Registrasi berhasil! Silakan login.', 'success');
+                setTimeout(() => {
+                    window.location.href = 'admin-login.html';
+                }, 1200);
+            } else {
+                ui.showNotif('Registrasi gagal! Username atau email sudah terdaftar.', 'error');
+            }
+        });
+    </script>
+
+    <style>
+        /* Additional styles for registration */
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+        }
+
+        .input-with-icon input {
+            padding-left: 40px;
+        }
+
+        .btn-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Animasi tambahan */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+    </style>
+</body>
+</html>

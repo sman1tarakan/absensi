@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings | E-Presensi XII-I</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/security.css">
+    <script src="assets/js/theme.js"></script>
+</head>
+<body class="bg-admin-dashboard">
+
+    <nav class="sidebar glass-morphism">
+        <div class="sidebar-header">
+            <i class="fas fa-user-shield" style="color: var(--primary); font-size: 1.5rem;"></i>
+            <span>ADMIN PANEL</span>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="admin-dashboard.html"><i class="fas fa-chart-pie"></i> <span>Rekap Absensi</span></a>
+            </li>
+            <li>
+                <a href="student-management.html"><i class="fas fa-users"></i> <span>Kelola Siswa</span></a>
+            </li>
+            <li class="active">
+                <a href="settings.html"><i class="fas fa-cog"></i> <span>Pengaturan</span></a>
+            </li>
+            <li>
+                <a href="#" id="btn-export"><i class="fas fa-file-pdf"></i> <span>Export PDF</span></a>
+            </li>
+            <li>
+                <a href="admin-register.html"><i class="fas fa-user-plus"></i> <span>Tambah Admin</span></a>
+            </li>
+            <li class="logout-item">
+                <a href="#" id="btn-logout"><i class="fas fa-power-off"></i> <span>Keluar</span></a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="dashboard-content">
+        <header class="content-header glass-morphism animate-fade-down">
+            <div class="title-area">
+                <h1 style="font-size: 1.5rem; font-weight: 800;">
+                    <i class="fas fa-cog"></i> Pengaturan Sistem
+                </h1>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Konfigurasi aplikasi dan pengaturan email</p>
+            </div>
+        </header>
+
+        <div class="settings-container">
+            <!-- App Information Settings -->
+            <section class="settings-section glass-morphism mt-20 animate-fade-up">
+                <h3><i class="fas fa-info-circle"></i> Informasi Aplikasi</h3>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label for="appName">Nama Aplikasi</label>
+                        <input type="text" id="appName" placeholder="E-Presensi XII-I">
+                    </div>
+                    <div class="form-group">
+                        <label for="schoolName">Nama Sekolah</label>
+                        <input type="text" id="schoolName" placeholder="SMK Kesehatan 1">
+                    </div>
+                    <div class="form-group">
+                        <label for="className">Nama Kelas</label>
+                        <input type="text" id="className" placeholder="XII - I Kesehatan 1">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Email Configuration -->
+            <section class="settings-section glass-morphism mt-20 animate-fade-up">
+                <h3><i class="fas fa-envelope"></i> Konfigurasi Email</h3>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label for="emailHost">SMTP Host</label>
+                        <input type="text" id="emailHost" placeholder="smtp.gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailPort">SMTP Port</label>
+                        <input type="number" id="emailPort" placeholder="587" value="587">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailSecure">
+                            <input type="checkbox" id="emailSecure"> Gunakan SSL/TLS
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailUser">Email Pengirim</label>
+                        <input type="email" id="emailUser" placeholder="admin@school.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailPass">Password Email</label>
+                        <input type="password" id="emailPass" placeholder="App Password">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailFrom">Nama Pengirim</label>
+                        <input type="text" id="emailFrom" placeholder="Admin E-Presensi">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Attendance Settings -->
+            <section class="settings-section glass-morphism mt-20 animate-fade-up">
+                <h3><i class="fas fa-clock"></i> Pengaturan Absensi</h3>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label for="attendanceStartTime">Waktu Mulai Absensi</label>
+                        <input type="time" id="attendanceStartTime" value="07:00">
+                    </div>
+                    <div class="form-group">
+                        <label for="attendanceEndTime">Waktu Akhir Absensi</label>
+                        <input type="time" id="attendanceEndTime" value="08:00">
+                    </div>
+                    <div class="form-group">
+                        <label for="lateThreshold">Batas Keterlambatan (menit)</label>
+                        <input type="number" id="lateThreshold" placeholder="15" value="15">
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Settings -->
+            <section class="settings-section glass-morphism mt-20 animate-fade-up">
+                <h3><i class="fas fa-server"></i> Pengaturan Sistem</h3>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label for="notificationEnabled">
+                            <input type="checkbox" id="notificationEnabled" checked> Aktifkan Notifikasi
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="autoBackup">
+                            <input type="checkbox" id="autoBackup"> Backup Otomatis
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="backupFrequency">Frekuensi Backup</label>
+                        <select id="backupFrequency">
+                            <option value="daily">Harian</option>
+                            <option value="weekly" selected>Mingguan</option>
+                            <option value="monthly">Bulanan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="maxFileSize">Ukuran File Maksimal (MB)</label>
+                        <input type="number" id="maxFileSize" placeholder="5" value="5">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="settings-actions mt-20">
+                <button id="btn-save-settings" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Simpan Pengaturan
+                </button>
+                <button id="btn-test-email" class="btn btn-secondary">
+                    <i class="fas fa-paper-plane"></i> Test Email
+                </button>
+                <button id="btn-reset-settings" class="btn btn-danger">
+                    <i class="fas fa-undo"></i> Reset ke Default
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div id="notif-container"></div>
+
+    <script src="assets/js/security.js"></script>
+    <script type="module" src="src/app-settings.js"></script>
+
+</body>
+</html>

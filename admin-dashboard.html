@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | E-Presensi XII-I</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/security.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/theme.js"></script>
+</head>
+<body class="bg-admin-dashboard">
+
+    <nav class="sidebar glass-morphism">
+        <div class="sidebar-header">
+            <i class="fas fa-user-shield" style="color: var(--primary); font-size: 1.5rem;"></i>
+            <span>ADMIN PANEL</span>
+        </div>
+
+        <ul class="nav-links">
+            <li class="active">
+                <a href="#"><i class="fas fa-chart-pie"></i> <span>Rekap Absensi</span></a>
+            </li>
+            <li>
+                <a href="student-management.html"><i class="fas fa-users"></i> <span>Kelola Siswa</span></a>
+            </li>
+            <li>
+                <a href="settings.html"><i class="fas fa-cog"></i> <span>Pengaturan</span></a>
+            </li>
+            <li>
+                <a href="#" id="btn-export"><i class="fas fa-file-pdf"></i> <span>Export PDF</span></a>
+            </li>
+            <li class="logout-item">
+                <a href="#" id="btn-logout"><i class="fas fa-power-off"></i> <span>Keluar</span></a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="dashboard-content">
+        <header class="content-header glass-morphism animate-fade-down">
+            <div class="title-area">
+                <h1 style="font-size: 1.5rem; font-weight: 800;">Daftar Kehadiran Siswa</h1>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Kelas XII - I Kesehatan 1 | Manajemen Data</p>
+            </div>
+            
+            <div class="stats-area">
+                <div class="stat-card">
+                    <span class="label">TOTAL HADIR</span>
+                    <span id="stat-total-hadir" class="value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="label">SINKRONISASI</span>
+                    <span id="stat-last-sync" class="value small">--:--</span>
+                </div>
+                <div class="stat-card">
+                    <span class="label">THEME</span>
+                    <span id="current-theme" class="value small">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Analytics Stats Section -->
+        <section class="analytics-stats glass-morphism mt-20 animate-fade-up">
+            <h3>
+                <i class="fas fa-chart-line"></i> Analitik Absensi Hari Ini
+            </h3>
+            <div class="stats-overview">
+                <div class="stat-item">
+                    <div class="stat-icon hadir">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-number" id="hadir-count">0</span>
+                        <span class="stat-label">Hadir</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon izin">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-number" id="izin-count">0</span>
+                        <span class="stat-label">Izin</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon sakit">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-number" id="sakit-count">0</span>
+                        <span class="stat-label">Sakit</span>
+                    </div>
+                </div>
+            </div>
+            <div class="attendance-rate">
+                <div class="rate-label">Tingkat Kehadiran</div>
+                <div class="rate-bar">
+                    <div class="rate-fill" id="attendance-rate-fill"></div>
+                </div>
+                <div class="rate-percentage" id="attendance-percentage">0%</div>
+            </div>
+        </section>
+
+        <!-- Attendance Calendar Section -->
+        <section class="attendance-calendar glass-morphism mt-20 animate-fade-up">
+            <div class="calendar-header">
+                <h4><i class="fas fa-calendar-alt"></i> Kalender Absensi</h4>
+                <div class="calendar-nav">
+                    <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                    <span id="current-month-year" style="font-weight: 600; color: var(--text-primary);"></span>
+                    <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="calendar-grid" id="calendar-grid">
+                <!-- Calendar days will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Bulk Operations Section -->
+        <section class="bulk-operations glass-morphism mt-20 animate-fade-up">
+            <h3><i class="fas fa-tasks"></i> Operasi Massal</h3>
+            <div class="bulk-actions">
+                <div class="bulk-controls">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="select-all-checkbox">
+                        <span>Pilih Semua</span>
+                    </label>
+                    <button id="btn-select-all" class="btn btn-outline">
+                        <i class="fas fa-check-square"></i> Pilih Semua
+                    </button>
+                </div>
+                <div class="bulk-buttons">
+                    <button id="btn-bulk-update" class="btn btn-warning" disabled>
+                        <i class="fas fa-edit"></i> Update Status
+                    </button>
+                    <button id="btn-bulk-delete" class="btn btn-danger" disabled>
+                        <i class="fas fa-trash"></i> Hapus Terpilih
+                    </button>
+                    <button id="btn-import-csv" class="btn btn-info">
+                        <i class="fas fa-upload"></i> Import CSV
+                    </button>
+                    <input type="file" id="csv-file-input" accept=".csv" style="display:none;">
+                    <button id="btn-export-csv" class="btn btn-success">
+                        <i class="fas fa-download"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-container glass-morphism mt-20 animate-fade-up">
+            <div class="table-header">
+                <div class="filter-area">
+                    <label for="date-filter" style="font-size: 0.9rem; font-weight: 600; color: var(--text-dim); margin-right: 10px;">
+                        <i class="fas fa-calendar"></i> Pilih Tanggal Absensi:
+                    </label>
+                    <input type="date" id="date-filter" style="background: var(--surface-light); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: white; font-size: 0.9rem;">
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-siswa" placeholder="Cari nama atau NIS...">
+                </div>
+                <button id="btn-refresh" class="btn btn-secondary">
+                    <i class="fas fa-rotate"></i> Refresh
+                </button>
+            </div>
+
+            <div class="responsive-table">
+                <table id="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">No</th>
+                            <th style="width: 120px;">Waktu</th>
+                            <th style="width: 100px;">NIS</th>
+                            <th>Nama Siswa</th>
+                            <th style="width: 150px;">Media</th>
+                            <th style="width: 100px; text-align: center;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <tr>
+                            <td colspan="6" class="text-center" style="padding: 40px; color: var(--text-dim);">
+                                <i class="fas fa-spinner fa-spin"></i> Menghubungkan ke server...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer glass-morphism mt-20">
+            <div class="footer-content">
+                <p>&copy; 2023 E-Presensi XII-I</p>
+                <p>Sistem Absensi Digital untuk Kelas XII - I Kesehatan 1</p>
+                <p>Dikembangkan dengan ❤️ untuk memudahkan pengelolaan absensi siswa</p>
+            </div>
+        </footer>
+    </main>
+
+    <div id="notif-container"></div>
+
+    <!-- Media Preview Modal -->
+    <div id="media-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button id="close-modal" class="close-btn">&times;</button>
+            <h3 id="modal-title">Preview Media</h3>
+            <div class="modal-body">
+                <img id="modal-image" src="" alt="Media Preview" style="max-width: 100%; max-height: 70vh; border-radius: 8px;">
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/security.js"></script>
+    <script type="module" src="src/app-admin.js"></script>
+
+</body>
+</html>

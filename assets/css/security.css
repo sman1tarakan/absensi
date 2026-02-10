@@ -1,0 +1,46 @@
+/**
+ * Security Style Protection
+ * Menjaga integritas UI agar tidak mudah dimanipulasi secara visual
+ */
+
+/* 1. Mencegah seleksi teks di seluruh halaman (Anti Copy) */
+html, body {
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none;     /* IE 10+ */
+    user-select: none;         /* Standard */
+    -webkit-touch-callout: none; /* iOS Safari */
+}
+
+/* 2. Mengizinkan seleksi hanya pada input agar user tetap bisa mengetik NISN/Username */
+input, textarea {
+    -webkit-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+/* 3. Mencegah dragging gambar (Anti-save gambar dengan drag) */
+img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    pointer-events: none; /* Mencegah klik kanan simpan gambar */
+}
+
+/* 4. Mematikan highlight biru saat elemen diklik (Tap Highlight) - Bagus untuk Mobile */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 5. Proteksi khusus untuk Canvas Tanda Tangan agar tidak dianggap gambar yang bisa di-drag */
+#signature-canvas {
+    touch-action: none;
+    user-select: none;
+}
+
+/* 6. Mencegah print halaman (Opsional, agar data tidak mudah dicetak ke PDF secara mentah) */
+@media print {
+    body {
+        display: none !important;
+    }
+}

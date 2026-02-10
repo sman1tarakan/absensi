@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Siswa - E-Presensi</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/security.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-student-management">
+    <nav class="sidebar glass-morphism">
+        <div class="sidebar-header">
+            <i class="fas fa-user-shield" style="color: var(--primary); font-size: 1.5rem;"></i>
+            <span>ADMIN PANEL</span>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="admin-dashboard.html"><i class="fas fa-chart-pie"></i> <span>Rekap Absensi</span></a>
+            </li>
+            <li class="active">
+                <a href="student-management.html"><i class="fas fa-users"></i> <span>Kelola Siswa</span></a>
+            </li>
+            <li>
+                <a href="settings.html"><i class="fas fa-cog"></i> <span>Pengaturan</span></a>
+            </li>
+            <li>
+                <a href="#" id="btn-export"><i class="fas fa-file-pdf"></i> <span>Export PDF</span></a>
+            </li>
+            <li class="logout-item">
+                <a href="#" id="btn-logout"><i class="fas fa-power-off"></i> <span>Keluar</span></a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-content">
+        <!-- Header -->
+        <header class="content-header glass-morphism animate-fade-down">
+            <div class="title-area">
+                <h1><i class="fas fa-users"></i> Manajemen Siswa</h1>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Kelola data siswa, tambah, edit, dan hapus informasi siswa</p>
+            </div>
+
+            <div class="stats-area">
+                <div class="stat-card">
+                    <span class="label">TOTAL SISWA</span>
+                    <span id="stat-total-siswa" class="value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="label">SISWA AKTIF</span>
+                    <span id="stat-siswa-aktif" class="value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="label">KELAS</span>
+                    <span id="stat-total-kelas" class="value">2</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Actions -->
+        <section class="bulk-operations glass-morphism mt-20 animate-fade-up">
+            <h3><i class="fas fa-tasks"></i> Operasi Cepat</h3>
+            <div class="bulk-actions">
+                <div class="bulk-controls">
+                    <button id="btn-import-csv" class="btn btn-info">
+                        <i class="fas fa-upload"></i> Import CSV
+                    </button>
+                    <button id="btn-export-csv" class="btn btn-success">
+                        <i class="fas fa-download"></i> Export CSV
+                    </button>
+                </div>
+                <div class="bulk-buttons">
+                    <button class="btn btn-primary" id="btn-add-student">
+                        <i class="fas fa-plus"></i> Tambah Siswa
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search and Filter -->
+        <section class="filters-section glass-morphism mt-20 animate-fade-up">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-student" placeholder="Cari siswa berdasarkan nama atau NIS...">
+            </div>
+            <div class="filter-group">
+                <select id="filter-kelas">
+                    <option value="">Semua Kelas</option>
+                    <option value="XII-I Kesehatan 1">XII-I Kesehatan 1</option>
+                    <option value="XII-I Kesehatan 2">XII-I Kesehatan 2</option>
+                </select>
+                <select id="filter-status">
+                    <option value="">Semua Status</option>
+                    <option value="Aktif">Aktif</option>
+                    <option value="Tidak Aktif">Tidak Aktif</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Students Table -->
+        <section class="table-container glass-morphism mt-20 animate-fade-up">
+            <div class="table-header">
+                <h3 style="margin-bottom: 20px; font-size: 1.2rem; font-weight: 700; color: var(--text-main);">
+                    <i class="fas fa-table"></i> Daftar Siswa
+                </h3>
+            </div>
+            <div class="responsive-table">
+                <table class="data-table" id="students-table">
+                    <thead>
+                        <tr>
+                            <th>NIS</th>
+                            <th>Nama</th>
+                            <th>Kelas</th>
+                            <th>Email</th>
+                            <th>No. HP</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-table-body">
+                        <tr>
+                            <td colspan="7" class="text-center">Memuat data siswa...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+            <!-- Pagination will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Add/Edit Student Modal -->
+    <div id="student-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-morphism">
+            <div class="modal-header">
+                <h3 id="modal-title">Tambah Siswa</h3>
+                <button class="modal-close" onclick="closeStudentModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="student-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nis">NIS *</label>
+                        <input type="text" id="nis" name="nis" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap *</label>
+                        <input type="text" id="nama" name="nama" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kelas">Kelas *</label>
+                        <select id="kelas" name="kelas" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="XII-I Kesehatan 1">XII-I Kesehatan 1</option>
+                            <option value="XII-I Kesehatan 2">XII-I Kesehatan 2</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="no_hp">No. HP</label>
+                        <input type="tel" id="no_hp" name="no_hp">
+                    </div>
+                    <div class="form-group">
+                        <label for="jenis_kelamin">Jenis Kelamin</label>
+                        <select id="jenis_kelamin" name="jenis_kelamin">
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal_lahir">Tanggal Lahir</label>
+                        <input type="date" id="tanggal_lahir" name="tanggal_lahir">
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" name="status">
+                            <option value="Aktif">Aktif</option>
+                            <option value="Tidak Aktif">Tidak Aktif</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="alamat">Alamat</label>
+                    <textarea id="alamat" name="alamat" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeStudentModal()">Batal</button>
+                    <button type="submit" class="btn-primary" id="btn-save-student">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-morphism">
+            <div class="modal-header">
+                <h3>Konfirmasi Hapus</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus siswa <strong id="delete-student-name"></strong>?</p>
+                <p class="text-danger">Data yang dihapus tidak dapat dikembalikan.</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeDeleteModal()">Batal</button>
+                <button type="button" class="btn-danger" id="btn-confirm-delete">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification" style="display: none;">
+        <i class="fas" id="notification-icon"></i>
+        <span id="notification-message"></span>
+    </div>
+
+    <script src="src/modules/auth.js"></script>
+    <script src="src/modules/ui-render.js"></script>
+    <script src="src/app-student-management.js"></script>
+</body>
+</html>
